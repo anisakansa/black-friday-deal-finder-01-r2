@@ -1,0 +1,168 @@
+/* Bargain Radar — a Black Friday deal finder. Cards carry the whole deal at a glance:
+   product, store, sale price, usual price, discount, the honest signal and the check. */
+
+:root {
+  --ink: #17211b;
+  --muted: #5c6b60;
+  --green: #0b5d3b;
+  --green-soft: #e3f2e9;
+  --amber: #8a5a00;
+  --amber-soft: #fdf1d7;
+  --grey-soft: #eef0ee;
+  --line: #dfe5df;
+  --card: #ffffff;
+  --page: #f6f8f6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  max-width: 1080px;
+  padding: 0 16px 48px;
+  font: 16px/1.5 system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--page);
+}
+
+header {
+  padding: 18px 0 14px;
+  border-bottom: 3px solid var(--green);
+  font-weight: 800;
+  font-size: 22px;
+}
+
+header a { color: var(--green); text-decoration: none; }
+header .tag { float: right; font-size: 14px; font-weight: 600; color: var(--muted); padding-top: 4px; }
+
+a { color: var(--green); }
+
+h1 { font-size: 28px; margin: 20px 0 6px; }
+h2 { font-size: 19px; margin: 26px 0 8px; }
+.intro { color: var(--muted); margin: 0 0 16px; max-width: 70ch; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: end;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.controls label { font-size: 13px; font-weight: 700; color: var(--muted); display: grid; gap: 4px; }
+.controls input, .controls select {
+  font: inherit;
+  font-size: 15px;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  min-width: 150px;
+}
+.controls input[type="search"] { min-width: 220px; }
+
+.count { color: var(--muted); font-size: 14px; margin: 4px 0 14px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+}
+.card h3 { font-size: 16px; margin: 0 0 4px; line-height: 1.3; }
+.card h3 a { color: var(--ink); text-decoration: none; }
+.card h3 a:hover { color: var(--green); text-decoration: underline; }
+
+.meta { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
+.store { font-weight: 700; color: var(--ink); }
+
+.price { margin: 0 0 2px; font-size: 15px; }
+.price strong { font-size: 24px; color: var(--green); }
+.price s { color: var(--muted); }
+.price.big strong { font-size: 32px; }
+.off {
+  display: inline-block;
+  background: var(--green);
+  color: #fff;
+  font-weight: 800;
+  font-size: 13px;
+  border-radius: 5px;
+  padding: 2px 7px;
+  margin-left: 4px;
+}
+
+.save { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
+
+.signal {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  border-radius: 5px;
+  padding: 3px 8px;
+  margin-bottom: 8px;
+}
+.signal.new-low { background: var(--green); color: #fff; }
+.signal.strong { background: var(--amber-soft); color: var(--amber); border: 1px solid #e8c97a; }
+.signal.routine { background: var(--grey-soft); color: var(--muted); border: 1px solid var(--line); }
+
+.note { font-size: 14px; margin: 0 0 10px; flex: 1; }
+.checked { font-size: 12px; color: var(--muted); margin: 0 0 10px; }
+.buy {
+  display: inline-block;
+  background: var(--green);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 7px;
+  padding: 8px 14px;
+}
+.buy:hover { background: #084a2f; }
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+dt { font-weight: 700; }
+dd { margin: 0; }
+
+.compare { padding-left: 20px; }
+.compare li { margin-bottom: 6px; }
+.empty { font-size: 17px; color: var(--muted); }
+
+footer { margin-top: 40px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 14px; }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  body { padding: 0 12px 40px; }
+  h1 { font-size: 23px; }
+  .grid { grid-template-columns: 1fr; }
+  .controls input[type="search"] { min-width: 0; width: 100%; }
+  .controls label { width: 100%; }
+  .controls select { width: 100%; }
+  header .tag { display: none; }
+  dl { grid-template-columns: 1fr; gap: 0; }
+  dd { margin-bottom: 8px; }
+}
