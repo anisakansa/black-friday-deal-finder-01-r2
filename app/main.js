@@ -31,6 +31,7 @@ const state = { q: '', category: 'All categories', store: 'All stores', minOff: 
 }
 
 const MIN_OFF = { 'Any discount': 0, '20% off or more': 20, '30% off or more': 30, '40% off or more': 40, '50% off or more': 50 };
+const SIGNAL_ORDER = { 'new-low': 0, strong: 1, routine: 2 };
 const pct = (d) => Math.round((1 - d.price / d.was) * 100);
 
 function filtered() {
@@ -47,6 +48,8 @@ function filtered() {
   else if (state.sort === 'Biggest $ saving') out = [...out].sort((a, b) => b.was - b.price - (a.was - a.price));
   else if (state.sort === 'Lowest price') out = [...out].sort((a, b) => a.price - b.price);
   else if (state.sort === 'Highest price') out = [...out].sort((a, b) => b.price - a.price);
+  else if (state.sort === 'New lows first')
+    out = [...out].sort((a, b) => SIGNAL_ORDER[a.signal] - SIGNAL_ORDER[b.signal] || pct(b) - pct(a));
   return out;
 }
 
@@ -61,12 +64,12 @@ function counts() {
 }
 
 function renderList() {
-  app.innerHTML = list(filtered(), state, counts());
+  app.innerHTML = list(filtered(), state, counts(), deals);
   const grid = app.querySelector('.grid');
   const count = app.querySelector('.count');
   const refresh = () => {
     const shown = filtered();
-    grid.innerHTML = rows(shown);
+    grid.innerHTML = rows(shown, deals);
     count.innerHTML = `<strong>${shown.length}</strong> deal${shown.length === 1 ? '' : 's'} shown · ${counts().newLow} new lows · biggest saving $${counts().biggestSaving.toLocaleString('en-US')}`;
   };
   app.querySelector('#q').addEventListener('input', (e) => {
